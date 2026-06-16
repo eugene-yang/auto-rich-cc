@@ -1,0 +1,27 @@
+source_lang: ko
+target_lang: en
+# frame processing
+sample_fps: 3
+onset_width: 640
+ocr_width: 1280
+# speech
+asr_model: large-v3
+use_diarization: true
+# translation (LOCAL by default)
+translation_backend: local
+translation_model: qwen2.5-72b
+translation_server: vllm
+translation_server_url: http://localhost:8000/v1
+# overlay
+ocr_engine: paddleocr
+onset_signal: edge_density
+# glossary
+glossary_path: ./shows/{show_id}/glossary.json
+use_wikidata: true
+wikidata_user_agent: "auto-rich-cc/1.0 (contact@example.com)"
+# output
+output_path: ./out/{show_id}/{episode_id}.ass
+cache_dir: ./cache
+# qa
+ocr_confidence_threshold: 0.6
+min_overlay_duration: 0.3
